@@ -1,0 +1,53 @@
+//- Info widget: icon-box + label + value row
+mixin widget(data)
+  .widget.d-flex.align-items-center
+    .icon-box.d-flex.align-items-center.justify-content-center
+      span.nav-icon(class=`icon-${data.icon}` aria-hidden="true")
+    .body
+      p.label= data.label
+      p.value.d-flex.align-items-baseline.flex-column.flex-lg-row
+        block
+
+//- Welcome Strip
+mixin welcome-box
+  //- section.welcome-box.d-flex.flex-column.flex-lg-row.align-items-lg-start.justify-content-between(aria-label="Welcome")
+  section.welcome-box.d-flex.justify-content-between(aria-label="Welcome")
+    //- Start: greeting + widgets
+    .col-start.d-flex.flex-column
+
+      //- Greeting block
+      .greeting.d-flex.flex-column
+        p Good Morning
+        h1
+          span Welcome,&nbsp;
+          span.highlight Ahmed
+          span(aria-hidden="true") 👋
+        .status-chip.d-inline-flex.align-items-center(role="status" aria-label="Check in status")
+          span.dot(aria-hidden="true")
+          span Check In :&nbsp;
+          time 3:00 PM
+
+      //- Widgets: weather + date & time
+      .widgets.d-flex.align-items-center
+
+        //- Weather widget
+        +widget({ icon: 'sunny', label: 'Weather' })
+          strong 39°C
+          span.desc &nbsp;Mostly Sunny
+
+        //- Date & Time widget
+        +widget({ icon: 'clock', label: 'Date & Time' })
+          strong
+            time 3:00 PM&nbsp;
+          span.desc Wednesday, 01 Jan 2025
+
+    //- End: prayer card
+    .prayer-card.d-flex.align-items-center.justify-content-between
+
+      .card-body.d-flex.flex-column
+        p Next Prayer
+        .card-detail.d-flex.flex-column
+          h2 Dhuhr
+          time 5:18 PM
+
+      span.nav-icon.icon-mosque(aria-hidden="true")

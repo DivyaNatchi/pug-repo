@@ -1,0 +1,34 @@
+// AUTO-GENERATED — do not edit manually
+// Edit files in src/components/, src/sass/layers/
+// Regenerated every time you run dev or build
+
+@use 'base/layers';
+@use 'base/bootstrap';
+@use 'tokens/colors';
+@use 'tokens/spacing';
+@use 'tokens/typography';
+@use 'base/reset';
+@use 'base/base';
+@use 'base/header';
+@use 'base/footer';
+
+// Components (10 found)
+@use '../components/breadcrumb/breadcrumb.utilities.generated';
+@use '../components/button/button.utilities.generated';
+@use '../components/card/card.utilities.generated';
+@use '../components/carousel/carousel.utilities.generated';
+@use '../components/ceo-banner/ceo-banner.utilities.generated';
+@use '../components/section/section.utilities.generated';
+@use '../components/sidebar-nav/sidebar-nav.utilities.generated';
+@use '../components/swiper/swiper.utilities.generated';
+@use '../components/upcoming-events/upcoming-events.utilities.generated';
+@use '../components/welcome-strip/welcome-strip.utilities.generated';
+
+// Page utilities (1 found)
+@use 'pages/index.utilities.generated';
+
+// Page styles (0 found)
+// none yet — run: npm run page <name>
+
+@use 'utilities/functions';
+@use 'utilities/mixins';

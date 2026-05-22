@@ -1,0 +1,23 @@
+// Index page styles — per-component mode
+// Global layout is in src/sass/base/_base.scss (compiled into base.css)
+// Component styles are in their own CSS files loaded via block componentcss
+@use '../base/_layers';
+@use '../utilities/mixins' as *;
+
+@layer components {
+
+  // ── Stats section ─────────────────────────────────────────
+  .stats-value {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  // ── CTA section ───────────────────────────────────────────
+  .section-dark {
+    background: var(--color-gray-900);
+  }
+
+}

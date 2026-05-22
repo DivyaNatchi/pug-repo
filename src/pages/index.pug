@@ -1,0 +1,41 @@
+extends ../layouts/_base.pug
+
+block pagecss
+  link(rel="stylesheet" href="assets/css/pages/index.css")
+
+block componentcss
+  link(rel="stylesheet" href="assets/css/components/button.css")
+  link(rel="stylesheet" href="assets/css/components/card.css")
+  link(rel="stylesheet" href="assets/css/components/ceo-banner.css")
+  link(rel="stylesheet" href="assets/css/components/section.css")
+  link(rel="stylesheet" href="assets/css/components/sidebar-nav.css")
+  link(rel="stylesheet" href="assets/css/components/upcoming-events.css")
+  link(rel="stylesheet" href="assets/css/components/welcome-strip.css")
+
+include ../components/ceo-banner/_ceo-banner.pug
+include ../components/sidebar-nav/_sidebar-nav.pug
+include ../components/welcome-strip/_welcome-strip.pug
+include ../components/upcoming-events/_upcoming-events.pug
+
+block scripts
+  script(src="assets/js/upcoming-events.js")
+
+block title
+  | QFZ Sharepoint Intranet
+
+block content
+  div(x-data="{ navOpen: false }")
+    +ceo-banner
+    .nav-backdrop(
+      x-show="navOpen"
+      x-transition.opacity
+      @click="navOpen = false"
+      aria-hidden="true"
+    )
+    .page-body.d-flex
+      +sidebar-nav
+      main.page-main.flex-grow-1
+        .page-content
+          +welcome-box
+        .page-end
+          +upcoming-events

@@ -1,0 +1,197 @@
+@use '../utilities/mixins' as *;
+
+// ── QF Font faces ──────────────────────────────────────────
+@font-face {
+  font-family: 'QF';
+  src: url('../../assets/fonts/QF-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'QF';
+  src: url('../../assets/fonts/QF-Thin.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'QF';
+  src: url('../../assets/fonts/QF-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'QF';
+  src: url('../../assets/fonts/QF-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'QF';
+  src: url('../../assets/fonts/QF-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'QF';
+  src: url('../../assets/fonts/QF-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  #main-content {
+    background-color: var(--color-bg-main);
+  }
+
+  body {
+    font-family: var(--font-primary);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    font-weight: var(--font-regular);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-body);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    letter-spacing: var(--tracking-tight);
+    margin-block-end: 0;
+  }
+
+  h1, h2, h3 { line-height: var(--leading-tight); }
+  h4, h5, h6 { line-height: var(--leading-snug); }
+
+  // h1 — hidden page title (accessibility / SEO), rarely visible
+  h1, .h1 { font-size: var(--text-2xl); font-weight: var(--font-bold); }
+
+  // h2 — section headings ("Welcome", "Latest News", "My Calendar")
+  h2, .h2 { font-size: var(--text-xl);   font-weight: var(--font-bold); }
+
+  // h3 — sub-section / widget headings
+  h3, .h3 { font-size: var(--text-lg);   font-weight: var(--font-semi); }
+
+  // h4 — card titles
+  h4, .h4 { font-size: var(--text-md);   font-weight: var(--font-semi); }
+
+  // h5, h6 — minor labels, rarely used
+  h5, .h5 { font-size: var(--text-base); font-weight: var(--font-semi); }
+  h6, .h6 { font-size: var(--text-sm);   font-weight: var(--font-semi); }
+
+  p {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--color-text-secondary);
+  }
+
+  a {
+    color: var(--color-text-primary);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 200ms ease;
+    &:hover { color: var(--color-primary-dark); }
+  }
+
+  // Scroll-triggered reveal
+  @keyframes fade-in-up {
+    from { opacity: 0; translate: 0 1.5rem; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+
+  .animate-on-scroll {
+    animation: fade-in-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+
+  // ── Page layout ───────────────────────────────────────────
+  .page-body {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: fluid-px(16, 56);
+    padding-block-start: fluid-px(24, 40);
+    gap: fluid-px(24, 56);
+    align-items: stretch;
+    min-height: 100dvh;
+  }
+
+  .page-main {
+    display: flex;
+    flex-direction: column;
+    gap: fluid-px(16, 32);
+    min-width: 0;
+
+    @include respond-to('lg') {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+
+  .page-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: fluid-px(16, 24);
+  }
+
+  .page-end {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: fluid-px(16, 24);
+
+    @include respond-to('lg') {
+      flex-shrink: 0;
+      width: fluid-px(280, 360);
+    }
+  }
+
+  // Utility: accent highlight text
+  .text-accent { color: var(--color-primary); }
+  .font-display { font-family: var(--font-display); }
+
+  // Divider with accent dot
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 2rem;
+
+    &::before, &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      flex-shrink: 0;
+    }
+  }
+}
+
+// ── Section padding utilities ──────────────────────────────────
+// Pug usage:  .my-section.section-py-lg
+// SCSS usage: @include section-py('lg');
+// Scale is defined in _mixins.scss → $section-padding-scale
+@layer utilities {
+  @each $size, $vals in $section-padding-scale {
+    .section-py-#{$size} {
+      @include fluid-steps(padding-block, $vals);
+    }
+  }
+}

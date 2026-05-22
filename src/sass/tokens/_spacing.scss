@@ -1,0 +1,81 @@
+// ============================================================
+// SPACING TOKENS
+// A consistent scale used across all components
+// ============================================================
+
+:root {
+  --space-1:  0.25rem;   // 4px
+  --space-2:  0.5rem;    // 8px
+  --space-3:  0.75rem;   // 12px
+  --space-4:  1rem;      // 16px
+  --space-5:  1.25rem;   // 20px
+  --space-6:  1.5rem;    // 24px
+  --space-8:  2rem;      // 32px
+  --space-10: 2.5rem;    // 40px
+  --space-12: 3rem;      // 48px
+  --space-16: 4rem;      // 64px
+  --space-20: 5rem;      // 80px
+  --space-24: 6rem;      // 96px
+  // --space-24: 24px;
+
+  // Layout
+  --inner-width: 1484px;
+  --container-padding: var(--space-6);
+
+  // Section spacing (fluid — responds to viewport)
+  --section-padding-y: clamp(2rem, 5vw, 5rem);
+
+  // ── Figma spacing scale (px) ──────────────────────────────
+  // Parallel to --space-* above; use when matching Figma values exactly.
+  // Source: _tokens.scss extracted 2026-04-16
+  --spacing-0:   0px;
+  --spacing-1:   4px;    // [✓] nav label padding-y
+  --spacing-2:   6px;    // [✓] nav label gap
+  --spacing-3:   8px;
+  --spacing-4:   12px;
+  --spacing-5:   16px;
+  --spacing-6:   20px;
+  --spacing-7:   24px;
+  --spacing-8:   32px;
+  --spacing-9:   40px;
+  --spacing-10:  48px;
+  --spacing-11:  64px;
+  --spacing-12:  80px;
+  --spacing-13:  96px;
+  --spacing-14:  128px;
+  --spacing-icon-size: 17px; // [✓] nav label icon
+
+  // ── Border Radius ─────────────────────────────────────────
+  --radius-none: 0px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;  // pill / circle
+
+  // ── Shadows ───────────────────────────────────────────────
+  --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md:     0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-lg:     0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-xl:     0 20px 25px rgba(0, 0, 0, 0.10), 0 10px 10px rgba(0, 0, 0, 0.04);
+  --shadow-widget: 0px 4px 12.5px rgba(0, 0, 0, 0.1); // Figma: weather + date icon boxes
+
+  // ── Z-Index ───────────────────────────────────────────────
+  --z-base:     0;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-toast:    500;
+
+  // ── Breakpoints (informational) ───────────────────────────
+  // Not usable in @media — use the respond-to() mixin instead.
+  --breakpoint-xs:  320px;
+  --breakpoint-sm:  576px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  1024px;
+  --breakpoint-xl:  1280px;
+  --breakpoint-2xl: 1536px;
+}

@@ -1,0 +1,59 @@
+mixin upcoming-events
+  section.upcoming-events(x-data="upcomingEvents()" aria-label="Upcoming Events")
+
+    //- Section heading
+    h2 Upcoming Events
+
+    //- Mini calendar
+    .calendar
+
+      //- Month navigation header
+      .calendar-header.d-flex.align-items-center.justify-content-between
+        span.month-label(x-text="monthLabel")
+        .d-flex.align-items-center.gap-1
+          button.btn-icon(type="button" @click="prevMonth" aria-label="Previous month")
+            i.bi.bi-chevron-left(aria-hidden="true")
+          button.btn-icon(type="button" @click="nextMonth" aria-label="Next month")
+            i.bi.bi-chevron-right(aria-hidden="true")
+
+      //- Day-of-week headers
+      .calendar-grid(role="grid")
+        template(x-for="d in ['S','M','T','W','T','F','S']")
+          span.day-header(role="columnheader" x-text="d" aria-hidden="true")
+
+        //- Day cells
+        template(x-for="day in calendarDays" :key="day.key")
+          button.day-cell(
+            type="button"
+            role="gridcell"
+            @click="selectDate(day)"
+            :class="{ 'is-selected': day.isSelected, 'is-today': day.isToday, 'is-other-month': !day.isCurrentMonth }"
+            :aria-label="day.label"
+            :aria-pressed="day.isSelected.toString()"
+          )
+            span.day-num(x-text="day.num")
+            //- Event indicator dots (max 2)
+            .day-dots(x-show="day.eventCount > 0" aria-hidden="true")
+              template(x-for="i in Math.min(day.eventCount, 2)" :key="i")
+                span.dot
+
+    //- Selected date label + event cards
+    .event-list
+
+      //- Date heading
+      p.event-date-label(x-text="selectedLabel")
+
+      //- Event cards
+      template(x-for="event in filteredEvents" :key="event.id")
+        .event-card.d-flex.align-items-start
+          img.event-thumb(:src="event.image" :alt="event.title" loading="lazy")
+          .event-info.d-flex.flex-column
+            span.badge-tag(x-text="event.category")
+            h4(x-text="event.title")
+            .event-meta.d-flex.align-items-center
+              span.d-flex.align-items-center
+                i.bi.bi-geo-alt-fill(aria-hidden="true")
+                span(x-text="event.location")
+              span.d-flex.align-items-center
+                i.bi.bi-clock(aria-hidden="true")
+                span(x-text="event.time")

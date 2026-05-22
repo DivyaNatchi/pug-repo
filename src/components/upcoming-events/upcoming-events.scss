@@ -1,0 +1,193 @@
+@use '../../sass/utilities/mixins' as *;
+
+@layer components {
+
+  // ── Upcoming Events container ─────────────────────────────
+  .upcoming-events {
+    display: flex;
+    flex-direction: column;
+    @include fluid-steps(gap, (16px, 24px));
+  }
+
+  // ── Mini calendar ─────────────────────────────────────────
+  .calendar {
+    display: flex;
+    flex-direction: column;
+    @include fluid-steps(gap, (12px, 16px));
+  }
+
+  // ── Calendar header: month label + prev/next ──────────────
+  .month-label {
+    @include fluid-steps(font-size, (14px, 16px));
+    font-weight: var(--font-bold);
+    color: var(--color-accent-blue);
+  }
+
+  // ── 7-column calendar grid ────────────────────────────────
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    @include fluid-steps(gap, (2px, 4px));
+    text-align: center;
+  }
+
+  // ── Day-of-week headers (S M T W T F S) ──────────────────
+  .day-header {
+    @include fluid-steps(font-size, (11px, 13px));
+    font-weight: var(--font-semi);
+    color: var(--color-text-muted);
+    @include fluid-steps(padding-block, (4px, 6px));
+  }
+
+  // ── Individual day cell ───────────────────────────────────
+  .day-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    @include fluid-steps(gap, (2px, 3px));
+    @include fluid-steps(padding-block, (4px, 6px));
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--radius-full);
+    @include fluid-steps(font-size, (12px, 14px));
+    color: var(--color-text-primary);
+    line-height: 1;
+    transition: background-color 150ms ease;
+
+    &:hover:not(.is-selected) {
+      background-color: rgba(47, 88, 165, 0.08);
+    }
+
+    // Today — accent color, no fill
+    &.is-today .day-num {
+      color: var(--color-accent-blue);
+      font-weight: var(--font-bold);
+    }
+
+    // Selected — filled blue circle on the number
+    &.is-selected .day-num {
+      @include fluid-steps((width, height), (24px, 32px));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-accent-blue);
+      color: var(--color-white);
+      border-radius: var(--radius-full);
+      font-weight: var(--font-bold);
+    }
+
+    // Days from prev/next month — muted
+    &.is-other-month {
+      color: var(--color-text-muted);
+      opacity: 0.5;
+    }
+  }
+
+  // ── Event indicator dots row ──────────────────────────────
+  .day-dots {
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    // display controlled by x-show — no display: flex here
+  }
+
+  // ── Single event dot ──────────────────────────────────────
+  .dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent-blue);
+  }
+
+  // ── Event list section ────────────────────────────────────
+  .event-list {
+    display: flex;
+    flex-direction: column;
+    @include fluid-steps(gap, (12px, 16px));
+  }
+
+  // ── Selected date label ───────────────────────────────────
+  .event-date-label {
+    @include fluid-steps(font-size, (13px, 15px));
+    font-weight: var(--font-semi);
+    color: var(--color-accent-blue);
+    margin-block-end: 0;
+  }
+
+  // ── Event card ────────────────────────────────────────────
+  .event-card {
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-xl);
+    @include fluid-steps(gap, (10px, 12px));
+    @include fluid-steps(padding, (10px, 12px));
+    overflow: hidden;
+  }
+
+  // ── Event thumbnail ───────────────────────────────────────
+  .event-thumb {
+    flex-shrink: 0;
+    @include fluid-steps((width, height), (72px, 88px));
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    object-position: center;
+  }
+
+  // ── Event info column ─────────────────────────────────────
+  .event-info {
+    flex: 1;
+    min-width: 0;
+    @include fluid-steps(gap, (4px, 6px));
+  }
+
+  // ── Category badge ────────────────────────────────────────
+  .badge-tag {
+    display: inline-block;
+    align-self: flex-start;
+    @include fluid-steps(font-size, (10px, 11px));
+    font-weight: var(--font-semi);
+    color: var(--color-accent-blue);
+    background-color: rgba(47, 88, 165, 0.10);
+    border-radius: var(--radius-full);
+    @include fluid-steps(padding-block, (3px, 4px));
+    @include fluid-steps(padding-inline, (8px, 10px));
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+
+  // ── Event title ───────────────────────────────────────────
+  .event-card h4 {
+    @include fluid-steps(font-size, (12px, 14px));
+    font-weight: var(--font-semi);
+    color: var(--color-text-primary);
+    line-height: var(--leading-snug);
+    margin-block-end: 0;
+  }
+
+  // ── Event meta: location + time ───────────────────────────
+  .event-meta {
+    @include fluid-steps(gap, (8px, 12px));
+    @include fluid-steps(font-size, (11px, 12px));
+    color: var(--color-text-muted);
+    flex-wrap: wrap;
+
+    span {
+      @include fluid-steps(gap, (3px, 4px));
+    }
+
+    i {
+      @include fluid-steps(font-size, (10px, 12px));
+      color: var(--color-accent-blue);
+    }
+  }
+
+  // ── Alpine-toggled states ─────────────────────────────────
+  /* purgecss start ignore */
+  .day-cell.is-today    .day-num { color: var(--color-accent-blue); }
+  .day-cell.is-selected .day-num { background-color: var(--color-accent-blue); }
+  .day-cell.is-other-month       { opacity: 0.5; }
+  /* purgecss end ignore */
+}

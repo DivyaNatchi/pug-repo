@@ -1,0 +1,37 @@
+// ============================================================
+// COLOR TOKENS — QFZ Sharepoint Intranet
+// Add tokens here only when confirmed from Figma per component.
+// ============================================================
+
+:root {
+
+  // ── Core ──────────────────────────────────────────────────
+  --color-white:          #ffffff;
+  --color-black:          #000000;
+
+  // ── Backgrounds ───────────────────────────────────────────
+  --color-bg-body:        #ffffff;
+  --color-bg-main:        #F8F7F6; // Figma: main content area background
+
+  // ── Text ──────────────────────────────────────────────────
+  --color-text-primary:   #000101;
+  --color-text-secondary: #525252;
+
+  // ── Borders ───────────────────────────────────────────────
+  --color-border:         #e4e4e4;
+
+  // ── Brand ──────────────────────────────────────────────────
+  --color-primary:        #8A1538;
+  --color-primary-dark:   #6a1028;
+
+  // ── Accent ─────────────────────────────────────────────────
+  --color-accent-blue:    #2f58a5;
+  --color-accent-teal:    #04a0c5; // Figma: prayer card gradient start
+  --color-accent-orange:  #f9a145; // Figma: name highlight in welcome strip
+  --color-navy:           #172243; // Figma: welcome name, dates, secondary text
+  --color-green:          #409c49; // Figma: check-in badge
+
+  // ── Text muted ─────────────────────────────────────────────
+  --color-text-muted:     rgba(0, 0, 0, 0.6); // Figma: "Good Morning" + widget labels
+
+}

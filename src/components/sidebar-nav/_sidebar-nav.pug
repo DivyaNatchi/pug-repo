@@ -1,0 +1,39 @@
+//- Sidebar Navigation Drawer
+mixin sidebar-nav
+  -
+    const navItems = [
+      { label: 'ESS redirect button',    icon: 'category',      href: '#', active: true  },
+      { label: 'Employee Directory',     icon: 'people',        href: '#', active: false },
+      { label: 'Training & Development', icon: 'note-favorite', href: '#', active: false },
+      { label: 'Discounts & Offers',     icon: 'alert',         href: '#', active: false },
+      { label: 'Employee Documents',     icon: 'doc',           href: '#', active: false },
+      { label: 'Meeting Room Booking',   icon: 'meeting',       href: '#', active: false },
+    ]
+  nav.sidebar-nav#sidebar-nav(
+    aria-labelledby="sidebar-menu-label"
+    :aria-hidden="String(!navOpen)"
+    :inert="!navOpen ? true : null"
+  )
+    //- Mobile: header row with label + close button
+    .drawer-header.d-flex.align-items-center.justify-content-between.d-lg-none
+      h2.nav-label.mb-0#sidebar-menu-label MENU
+      button.btn-icon(
+        type="button"
+        @click="navOpen = false"
+        aria-label="Close navigation menu"
+      )
+        span(aria-hidden="true") ×
+
+    //- Desktop: label only
+    h2.nav-label.d-none.d-lg-block#sidebar-menu-label MENU
+
+    ul
+      each item in navItems
+        li
+          a.d-flex.align-items-center.gap-2(
+            href=item.href
+            class={'is-active': item.active}
+            aria-current=item.active ? 'page' : null
+          )
+            span.nav-icon(class=`icon-${item.icon}` aria-hidden="true")
+            span= item.label

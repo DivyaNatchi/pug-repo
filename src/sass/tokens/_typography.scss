@@ -1,0 +1,50 @@
+// ============================================================
+// TYPOGRAPHY TOKENS — QFZ Sharepoint Intranet
+// Cairo (Google Fonts CDN) — confirmed from Figma variable defs
+// Weights from Figma: 200, 300, 400, 500, 600, 700
+// ============================================================
+
+:root {
+  // ── Font families ─────────────────────────────────────────
+  --font-primary:              'Cairo', 'Segoe UI', system-ui, sans-serif;
+  --font-display:              'Cairo', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:                 'Courier New', monospace;
+  --font-secondary:            'Georgia', serif;
+  --font-brand-semibold:       'Cairo', sans-serif;
+
+  // ── Font sizes (from Figma) ───────────────────────────────
+  --text-xs:   clamp(0.6875rem, 0.66rem + 0.14vw, 0.75rem);    // 11→12px
+  --text-sm:   clamp(0.8125rem, 0.78rem + 0.16vw, 0.875rem);   // 13→14px  ← Figma: 14px
+  --text-base: clamp(0.9375rem, 0.90rem + 0.19vw, 1rem);       // 15→16px
+  --text-md:   clamp(1rem,      0.96rem + 0.20vw, 1.125rem);   // 16→18px  ← Figma: 18px
+  --text-lg:   clamp(1.125rem,  1.08rem + 0.23vw, 1.25rem);    // 18→20px  ← Figma: 20px
+  --text-xl:   clamp(1.25rem,   1.18rem + 0.35vw, 1.5rem);     // 20→24px
+  --text-2xl:  clamp(1.5rem,    1.38rem + 0.60vw, 2rem);       // 24→32px
+  --text-3xl:  clamp(1.875rem,  1.68rem + 0.98vw, 2.625rem);   // 30→42px
+  --text-4xl:  clamp(2.25rem,   1.96rem + 1.45vw, 3.25rem);    // 36→52px  ← Figma: 48px
+  --text-5xl:  clamp(3rem,      2.5rem  + 2.50vw, 5rem);       // 48→80px
+  --text-6xl:  clamp(3.75rem,   3rem    + 3.75vw, 6.75rem);    // 60→108px
+
+  // ── Line heights (confirmed from Figma variable defs) ────
+  --leading-none:     1;     // large headings h1–h3 (Figma: 30px/36px text)
+  --leading-tight:    1.2;   // h4–h5
+  --leading-snug:     1.4;   // h6, 20px text (Figma: 28px/20px)
+  --leading-normal:   1.75;  // body paragraphs (Figma: 28px/16px)
+  --leading-loose:    1.8;   // spacious / long-form text
+
+  // ── Letter spacing ────────────────────────────────────────
+  --tracking-tight:  -0.025em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.05em;
+  --tracking-wider:   0.10em;
+  --tracking-widest:  0.18em;
+
+  // ── Font weights (from Figma) ─────────────────────────────
+  --font-light:      200;   // ← used in Figma body text
+  --font-thin:       300;   // ← used in Figma captions
+  --font-regular:    400;   // ← used in Figma body
+  --font-medium:     500;
+  --font-semi:       600;   // ← used in Figma headings & nav
+  --font-bold:       700;
+  --font-black:      800;
+}

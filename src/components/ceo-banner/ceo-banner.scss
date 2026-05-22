@@ -1,0 +1,94 @@
+@use '../../sass/utilities/mixins' as *;
+
+@layer components {
+
+  // ── CEO Quote Banner ─────────────────────────────────────
+  .banner {
+    background-color: rgba(47, 88, 165, 0.05);
+    @include fluid-steps(padding-block, (8px, 12px));
+    @include fluid-steps(border-end-start-radius, (16px, 32px, 48px));
+    @include fluid-steps(border-end-end-radius, (16px, 32px, 48px));
+
+    .banner-inner {
+      max-width: 1920px;
+      margin-inline: auto;
+      @include fluid-steps(padding-inline, (16px, 56px));
+    }
+
+    img {
+      @include fluid-steps((width, height), (24px, 32px));
+      flex-shrink: 0;
+    }
+  }
+
+  // ── Reusable: section label text ─────────────────────────
+  .section-label {
+    @include fluid-steps(font-size, (16px, 20px));
+    font-weight: var(--font-semi);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+  }
+
+  // ── Reusable: frosted quote card ─────────────────────────
+  .quote-card {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.16));
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-2xl);
+    @include fluid-steps(padding-inline, (24px, 32px));
+    padding-block: var(--space-3);
+    display: flex;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-md);
+
+    @include respond-to('lg') {
+      padding-block: 0;
+      min-height: rem(77);
+    }
+
+    p {
+      @include fluid-steps(font-size, (14px, 18px));
+      font-weight: var(--font-medium);
+      line-height: var(--leading-snug);
+    }
+  }
+
+  // ── Reusable: hamburger menu button ──────────────────────
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: rem(5);
+    width: rem(36);
+    height: rem(36);
+    padding: rem(6);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+
+    &:hover {
+      background-color: rgba(47, 88, 165, 0.08);
+    }
+
+    span {
+      display: block;
+      width: 100%;
+      height: rem(2);
+      background-color: var(--color-accent-blue);
+      border-radius: rem(2);
+    }
+  }
+}
+
+@layer components {
+
+  // ── Nav backdrop overlay ──────────────────────────────────
+  .nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-overlay) - 1);
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+}

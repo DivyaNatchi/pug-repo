@@ -1,0 +1,119 @@
+@use '../../sass/utilities/mixins' as *;
+
+@layer components {
+
+  // ── Sidebar navigation drawer ─────────────────────────────
+  .sidebar-nav {
+    // Mobile: fixed drawer
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: var(--z-overlay);
+    width: rem(264);
+    background-color: var(--color-bg-main);
+    @include fluid-steps(padding, (20px, 32px));
+    overflow-y: auto;
+    translate: -100%;
+    transition: translate 300ms ease;
+
+    &[aria-hidden="false"] { translate: 0; }
+
+    // Desktop: normal flow
+    @include respond-to('lg') {
+      position: static;
+      inset-block: unset;
+      inset-inline-start: unset;
+      z-index: auto;
+      translate: none;
+      transition: none;
+      background-color: transparent;
+      padding: 0;
+      overflow-y: visible;
+      flex-shrink: 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      @include fluid-steps(gap, (16px, 22px));
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--color-text-primary);
+      font-size: var(--text-base);
+      font-weight: var(--font-medium);
+      white-space: nowrap;
+      border-radius: var(--radius-xl);
+      @include fluid-steps(padding-block, (2px, 4px));
+      @include fluid-steps(padding-inline-start, (6px, 8px));
+      @include fluid-steps(padding-inline-end, (12px, 16px));
+
+      &.is-active {
+        background-color: var(--color-white);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        @include fluid-steps(padding-block, (8px, 12px));
+      }
+    }
+  }
+
+  // ── Reusable: drawer header ────────────────────────────────
+  .drawer-header {
+    @include fluid-steps(margin-block-end, (16px, 24px));
+  }
+
+  // ── Reusable: nav / section label heading ─────────────────
+  .nav-label {
+    @include fluid-steps(font-size, (11px, 13px));
+    font-weight: var(--font-semi);
+    color: var(--color-accent-blue);
+    line-height: var(--leading-none);
+    @include fluid-steps(margin-block-end, (20px, 32px));
+  }
+
+  // ── Reusable: icon-only button ────────────────────────────
+  .btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(32);
+    height: rem(32);
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: rem(24);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-md);
+    line-height: 1;
+
+    &:hover { background-color: var(--color-border); }
+  }
+
+  // ── Reusable: masked SVG icon ─────────────────────────────
+  .nav-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    @include fluid-steps((width, height), (20px, 24px));
+    background-color: var(--color-accent-blue);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+
+  // ── Icon variants ─────────────────────────────────────────
+  /* purgecss start ignore */
+  .icon-category      { -webkit-mask-image: url('../../images/category-icon.svg');      mask-image: url('../../images/category-icon.svg'); }
+  .icon-people        { -webkit-mask-image: url('../../images/people-icon.svg');         mask-image: url('../../images/people-icon.svg'); }
+  .icon-note-favorite { -webkit-mask-image: url('../../images/note-favorite-icon.svg'); mask-image: url('../../images/note-favorite-icon.svg'); }
+  .icon-alert         { -webkit-mask-image: url('../../images/alert-icon.svg');          mask-image: url('../../images/alert-icon.svg'); }
+  .icon-doc           { -webkit-mask-image: url('../../images/doc-icon.svg');            mask-image: url('../../images/doc-icon.svg'); }
+  .icon-meeting       { -webkit-mask-image: url('../../images/meeting-icon.svg');        mask-image: url('../../images/meeting-icon.svg'); }
+  /* purgecss end ignore */
+}

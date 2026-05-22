@@ -1,0 +1,254 @@
+@use '../../sass/utilities/mixins' as *;
+
+@layer components {
+
+  // ── Welcome strip layout ──────────────────────────────────
+  // .welcome-box {
+  //   @include fluid-steps(gap, (16px, 24px));
+  // }
+
+  // @media (min-width:1024px) and (max-width:1366px) and (orientation:landscape) {
+  //   section.welcome-box.d-flex.flex-lg-row {
+  //     flex-direction: column !important;
+  //   }
+  // }
+
+  .welcome-box {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  // @include respond-to('laptop') {
+    @media (min-width: 1025px) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+
+
+  // ── Start column (greeting + widgets) ────────────────────
+  .col-start {
+    flex: 1;
+    min-width: 0;
+    @include fluid-steps(gap, (16px, 21px));
+  }
+
+  // ── Widgets row ───────────────────────────────────────────
+  .widgets {
+    @include fluid-steps(gap, (20px, 32px));
+    flex-wrap: wrap;
+
+    @media screen and (max-width: 575px) {
+      flex-wrap: nowrap;
+    }
+
+  }
+
+  // ── Reusable: greeting block ──────────────────────────────
+  .greeting {
+    @include fluid-steps(gap, (10px, 16px));
+    align-items: flex-start;
+
+    // Time-of-day label
+    p {
+      @include fluid-steps(font-size, (13px, 16px, 18px));
+      font-weight: var(--font-semi);
+      color: var(--color-text-muted);
+      margin-block-end: 0;
+    }
+
+    // "Welcome, Name" heading
+    h1 {
+      @include fluid-steps(font-size, (18px, 24px, 30px));
+      font-weight: var(--font-bold);
+      color: var(--color-navy);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      @include fluid-steps(gap, (4px, 8px));
+      margin-block-end: 0;
+      line-height: var(--leading-tight);
+      letter-spacing: normal;
+    }
+  }
+
+  // ── Reusable: highlighted / accent text ───────────────────
+  .highlight {
+    color: var(--color-accent-orange);
+  }
+
+  // ── Reusable: status chip ─────────────────────────────────
+  .status-chip {
+    @include fluid-steps(gap, (5px, 7px));
+    border: 0.5px solid var(--color-green);
+    border-radius: var(--radius-full);
+    @include fluid-steps(padding-block, (7px, 10px));
+    @include fluid-steps(padding-inline, (10px, 14px));
+    background: linear-gradient(90deg, rgba(64, 156, 73, 0.02), rgba(64, 156, 73, 0.02)), #fff;
+    @include fluid-steps(font-size, (12px, 14px, 16px));
+    color: var(--color-green);
+    font-weight: var(--font-regular);
+  }
+
+  // ── Reusable: status / presence dot ──────────────────────
+  .dot {
+    display: inline-block;
+    flex-shrink: 0;
+    @include fluid-steps((width, height), (5px, 7px));
+    border-radius: var(--radius-full);
+    background-color: currentColor;
+  }
+
+  // ── Reusable: info widget ─────────────────────────────────
+  .widget {
+    @include fluid-steps(gap, (10px, 16px));
+  }
+
+  // ── Reusable: content body (widget / card inner) ──────────
+  .body {
+    display: flex;
+    flex-direction: column;
+    @include fluid-steps(gap, (10px, 16px));
+  }
+
+  // ── Reusable: label text ──────────────────────────────────
+  .label {
+    @include fluid-steps(font-size, (12px, 14px, 16px));
+    font-weight: var(--font-medium);
+    color: var(--color-text-muted);
+    margin-block-end: 0;
+  }
+
+  // ── Reusable: value row ───────────────────────────────────
+  .value {
+    @include fluid-steps(gap, (4px, 6px));
+    margin-block-end: 0;
+
+
+    strong {
+      @include fluid-steps(font-size, (18px, 22px, 26px));
+      font-weight: var(--font-bold);
+      color: var(--color-accent-blue);
+      white-space: nowrap;
+    }
+  }
+
+  // ── Reusable: description / secondary text ────────────────
+  .desc {
+    @include fluid-steps(font-size, (13px, 16px, 18px));
+    font-weight: var(--font-regular);
+    color: var(--color-navy);
+    white-space: nowrap;
+  }
+
+  // ── Reusable: icon container box ─────────────────────────
+  .icon-box {
+    flex-shrink: 0;
+    @include fluid-steps((width, height), (36px, 48px));
+    border-radius: var(--radius-xl);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-widget);
+
+    .nav-icon {
+      @include fluid-steps((width, height), (16px, 24px));
+      background-color: var(--color-accent-blue);
+    }
+  }
+
+  // ── Reusable: prayer / info card ──────────────────────────
+  .prayer-card {
+    width: 100%;
+    border-radius: var(--radius-2xl);
+    @include fluid-steps(padding, (20px, 36px));
+    background: linear-gradient(180deg, var(--color-accent-teal), var(--color-accent-blue));
+    @include fluid-steps(gap, (16px, 24px));
+
+    @include respond-to('lg') {
+      flex-shrink: 0;
+      @include fluid-steps(width, (200px, 337px));
+      align-self: stretch;
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      @include fluid-steps(width, (280px, 337px));
+    }
+
+    // "Next Prayer" label
+    p {
+      @include fluid-steps(font-size, (12px, 16px, 20px));
+      font-weight: var(--font-medium);
+      color: var(--color-white);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-wide);
+      margin-block-end: 0;
+  
+    }
+
+    // Prayer name
+    h2 {
+      @include fluid-steps(font-size, (14px, 16px, 20px));
+      font-weight: var(--font-medium);
+      color: var(--color-white);
+      margin-block-end: 0;
+      letter-spacing: normal;
+    }
+
+    // Prayer time
+    time {
+      @include fluid-steps(font-size, (22px, 28px, 36px));
+      font-weight: var(--font-bold);
+      color: var(--color-white);
+      display: block;
+    }
+
+    // Mosque icon
+    .nav-icon {
+      align-self: flex-end;
+      @include fluid-steps((width, height), (56px, 92px));
+      background-color: var(--color-white);
+    }
+  }
+
+  // ── Card body column ──────────────────────────────────────
+  .card-body {
+    @include fluid-steps(gap, (20px, 33px));
+  }
+
+  // ── Card detail column ────────────────────────────────────
+  .card-detail {
+    @include fluid-steps(gap, (3px, 4px));
+  }
+
+  // ── Reusable: masked SVG icon (base) ──────────────────────
+  .nav-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+
+  // ── Icon variants ─────────────────────────────────────────
+  /* purgecss start ignore */
+  .icon-sunny {
+    -webkit-mask-image: url('../../images/sunny-icon.svg');
+    mask-image: url('../../images/sunny-icon.svg');
+  }
+
+  .icon-clock {
+    -webkit-mask-image: url('../../images/clock-icon.svg');
+    mask-image: url('../../images/clock-icon.svg');
+  }
+
+  .icon-mosque {
+    -webkit-mask-image: url('../../images/mosque-icon.svg');
+    mask-image: url('../../images/mosque-icon.svg');
+    -webkit-mask-position: center bottom;
+    mask-position: center bottom;
+  }
+
+  /* purgecss end ignore */
+}
